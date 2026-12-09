@@ -4,7 +4,7 @@ import { computed, nextTick, provide, ref, useAttrs, useId, useTemplateRef, watc
 import { getFocusableElements } from '../../lib/focus.ts'
 import { formatUnitValue } from '../../lib/helpers.ts'
 import { useInputCapabilities } from '../../lib/media.ts'
-import { createMenuKeydownHandler, focusInitialItem, MENU_KEY } from '../../lib/menu.ts'
+import { createMenuKeydownHandler, focusInitialItem, MENU_KEY, openSubmenuFromKeyboard } from '../../lib/menu.ts'
 import { viewport } from '../../lib/viewport.ts'
 import Drawer from '../Drawer/Drawer.vue'
 import Popout from '../Popout/Popout.vue'
@@ -226,16 +226,8 @@ const navigate = createMenuKeydownHandler(() => popoutComponentRef.value?.el())
 
 function onMenuKeydown(event: KeyboardEvent) {
   // Tab moves focus out of the menu, which closes it via focusout
-  if (event.key === 'ArrowRight') {
-    // Opens a submenu (PopoutHover) belonging to the focused item
-    const item = document.activeElement as HTMLElement | null
-    const submenuAnchor = item?.closest('.popout-hover-anchor')
-    if (submenuAnchor && popoutComponentRef.value?.el()?.contains(submenuAnchor)) {
-      event.preventDefault()
-      submenuAnchor.dispatchEvent(new CustomEvent('vui-submenu-open'))
-      return
-    }
-  }
+  if (openSubmenuFromKeyboard(event, popoutComponentRef.value?.el()))
+    return
 
   navigate(event)
 }

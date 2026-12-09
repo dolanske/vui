@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { IconBell, IconGear, IconMagnifyingGlass } from '@iconify-prerendered/vue-ph'
-import { computed, ref } from 'vue'
+import { capitalize, computed, ref } from 'vue'
 import Accordion from '../Accordion/Accordion.vue'
 import Alert from '../Alert/Alert.vue'
 import Avatar from '../Avatar/Avatar.vue'
@@ -10,6 +10,7 @@ import Breadcrumbs from '../Breadcrumbs/Breadcrumbs.vue'
 import Button from '../Button/Button.vue'
 import Card from '../Card/Card.vue'
 import Checkbox from '../Checkbox/Checkbox.vue'
+import Indicator from '../Indicator/Indicator.vue'
 import Input from '../Input/Input.vue'
 import Kbd from '../Kbd/Kbd.vue'
 import { paginate } from '../Pagination/pagination'
@@ -37,12 +38,12 @@ const colorGroups: ColorGroup[] = [
   { name: 'Text', tokens: ['text', 'text-light', 'text-lighter', 'text-lightest', 'text-invert'] },
   { name: 'Border', tokens: ['border-weak', 'border', 'border-strong'] },
   { name: 'Buttons', tokens: ['button-gray', 'button-gray-hover', 'button-fill', 'button-fill-hover'] },
-  { name: 'Accent', tokens: ['accent', 'bg-accent-raised', 'bg-accent-lowered'] },
+  { name: 'Accent', tokens: ['accent', 'bg-accent-raised', 'bg-accent-lowered', 'border-accent'] },
   { name: 'Red', tokens: ['text-red', 'bg-red-raised', 'bg-red-lowered', 'border-red'] },
-  { name: 'Green', tokens: ['text-green', 'bg-green-raised', 'bg-green-lowered'] },
+  { name: 'Green', tokens: ['text-green', 'bg-green-raised', 'bg-green-lowered', 'border-green'] },
   { name: 'Blue', tokens: ['text-blue', 'bg-blue-raised', 'bg-blue-lowered', 'border-blue'] },
   { name: 'Yellow', tokens: ['text-yellow', 'bg-yellow-raised', 'bg-yellow-lowered', 'border-yellow'] },
-  { name: 'Purple', tokens: ['text-purple', 'bg-purple-raised', 'bg-purple-lowered'] },
+  { name: 'Purple', tokens: ['text-purple', 'bg-purple-raised', 'bg-purple-lowered', 'border-purple'] },
 ]
 
 const fontSizes = ['xxxxl', 'xxxl', 'xxl', 'xl', 'l', 'm', 's', 'xs', 'xxs']
@@ -126,7 +127,7 @@ function weightVar(weight: string) {
         <div class="vui-theme-sample-row">
           <Button>Default</Button>
           <Button v-for="variant in buttonVariants" :key="variant" :variant>
-            {{ variant }}
+            {{ capitalize(variant) }}
           </Button>
           <Button outline>
             Outline
@@ -140,12 +141,12 @@ function weightVar(weight: string) {
         </div>
 
         <div class="vui-theme-sample-row">
-          <Input v-model="search" placeholder="Search..." size="s" class="vui-theme-sample-grow">
+          <Input v-model="search" placeholder="Search..." class="vui-theme-sample-grow">
             <template #start>
               <IconMagnifyingGlass />
             </template>
           </Input>
-          <Select v-model="selected" :options size="s" aria-label="Theme" style="width: 120px" />
+          <Select v-model="selected" :options aria-label="Theme" style="width: 120px" />
         </div>
 
         <div class="vui-theme-sample-row">
@@ -158,8 +159,8 @@ function weightVar(weight: string) {
         </div>
 
         <div class="vui-theme-sample-row">
-          <Badge v-for="variant in badgeVariants" :key="variant" :variant size="s">
-            {{ variant }}
+          <Badge v-for="variant in badgeVariants" :key="variant" :variant>
+            {{ capitalize(variant) }}
           </Badge>
         </div>
 
@@ -177,10 +178,10 @@ function weightVar(weight: string) {
         </div>
 
         <div class="vui-theme-sample-card">
-          <Avatar :size="36" fallback="VU" />
+          <Avatar :size="36" fallback="VU" url="https://github.com/dolanske.png" />
           <div class="vui-theme-sample-grow">
-            <strong>Jane Doe</strong>
-            <p>Updated the theme <Kbd keys="Ctrl+S" /></p>
+            <strong>dolanske</strong>
+            <p>Updated the theme <Kbd keys="Ctrl+S" /> yo</p>
           </div>
           <Tooltip>
             <Button square plain aria-label="Notifications">
@@ -191,6 +192,7 @@ function weightVar(weight: string) {
             </template>
           </Tooltip>
           <Button square aria-label="Settings">
+            <Indicator position="top-right" variant="alert" />
             <IconGear />
           </Button>
         </div>
@@ -219,14 +221,17 @@ function weightVar(weight: string) {
       </div>
 
       <!-- Colors -->
-      <div class="vui-theme-sample-column">
+      <div class="vui-theme-sample-column colors">
         <h4>Colors</h4>
-        <div v-for="group in colorGroups" :key="group.name" class="vui-theme-sample-color-group">
+        <div v-for="group in colorGroups" :key="group.name">
           <span class="vui-theme-sample-label">{{ group.name }}</span>
           <div class="vui-theme-sample-swatches">
             <div v-for="token in group.tokens" :key="token" class="vui-theme-sample-swatch" :title="`--color-${token}`">
-              <span class="vui-theme-sample-swatch-color" :style="{ backgroundColor: `var(--color-${token})` }" />
-              <code>{{ token }}</code>
+              <span class="vui-theme-sample-swatch-color" :style="{ 'backgroundColor': `var(--color-${token})`, '--color': `var(--color-${token})` }">
+                <span>
+                  {{ token }}
+                </span>
+              </span>
             </div>
           </div>
         </div>

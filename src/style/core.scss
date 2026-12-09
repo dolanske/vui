@@ -27,8 +27,8 @@
     --container-xl: 1540px;
     --container-xxl: 1920px;
 
-    --border-radius-xs: 3px;
-    --border-radius-s: 5px;
+    --border-radius-xs: 4px;
+    --border-radius-s: 6px;
     --border-radius-m: 8px;
     --border-radius-l: 12px;
     // Try to guess the biggest rounded element that we might show in the UI
@@ -62,7 +62,7 @@
     --space-xxxl: 64px;
 
     --transition-fast: 0.05s ease-in-out;
-    --transition: 0.11s cubic-bezier(0.65, 0, 0.35, 1);
+    --transition: 0.1s cubic-bezier(0.65, 0, 0.35, 1);
     --transition-slow: 0.25s cubic-bezier(0.65, 0, 0.35, 1);
 
     --font: 'Inter', sans-serif;
@@ -116,7 +116,6 @@
   :root.vui-root {
     font-size: 63.5%;
     overflow-x: hidden;
-    // With the 63.5% root, 1rem already equals the font unit
     --vui-font-unit: 1rem;
   }
 

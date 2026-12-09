@@ -1,7 +1,7 @@
 <script setup lang='ts'>
 import { useEventListener } from '@vueuse/core'
 import { computed, getCurrentInstance, inject, onUnmounted, ref } from 'vue'
-import { formatKey, hasModifier, isMacPlatform, isTypingTarget, matchesShortcut, parseShortcut } from '../../lib/keys'
+import { formatShortcut, hasModifier, isTypingTarget, matchesShortcut, parseShortcut } from '../../lib/keys'
 import { KBD_GROUP_KEY } from './kbd'
 import './kbd.scss'
 
@@ -107,13 +107,7 @@ const isActive = computed(() => {
 })
 
 // macOS shows modifier symbols without separators (⌘K), elsewhere "Ctrl + K"
-const formatted = computed(() => {
-  if (!props.keys)
-    return ''
-  const mac = isMacPlatform()
-  const parts = props.keys.split('+').map(part => formatKey(part.trim(), mac))
-  return parts.join(mac ? '' : ' + ')
-})
+const formatted = computed(() => props.keys ? formatShortcut(props.keys) : '')
 </script>
 
 <template>

@@ -81,8 +81,7 @@ code {
   margin-inline: 1px;
   font-weight: var(--font-weight);
   font-size: var(--font-size-s);
-  min-height: 22px;
-  line-height: var(--line-height-base);
+  line-height: max(var(--line-height-base), 20px);
 }
 
 hr {

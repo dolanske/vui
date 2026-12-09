@@ -108,9 +108,20 @@ watchEffect(() => {
     el.removeAttribute('aria-controls')
 }, { flush: 'post' })
 
+// Set while focus is moved back to the trigger after closing, so the focus
+// does not open the popout again
+let returningFocus = false
+
 function closeAndFocusTrigger() {
   setVisibility(false)
+  returningFocus = true
   ;(anchorElement.value as HTMLElement | null)?.focus()
+  returningFocus = false
+}
+
+function onAnchorFocusin() {
+  if (!returningFocus)
+    setVisibility(true)
 }
 
 // Submenu keyboard support. Menus dispatch this event on ArrowRight.
@@ -140,7 +151,7 @@ function onPopoutKeydown(event: KeyboardEvent) {
     class="popout-hover-anchor"
     @mouseenter="setVisibility(true)"
     @mouseleave="setVisibility(false)"
-    @focusin="setVisibility(true)"
+    @focusin="onAnchorFocusin"
     @focusout="handleFocusOut"
   >
     <slot name="trigger" />

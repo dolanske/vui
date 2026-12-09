@@ -52,6 +52,10 @@ interface Props {
    * Formats the value announced by screen readers (`aria-valuetext`)
    */
   valueText?: (_value: number) => string
+  /**
+   * Displays a tooltip above the handle
+   */
+  tooltip?: boolean
 }
 
 const {
@@ -351,7 +355,7 @@ const orientation = computed(() => vertical ? 'vertical' : 'horizontal')
   <div
     ref="slider"
     class="vui-slider"
-    :class="{ 'has-steps': !!steps, 'is-dragging': activeIndex !== null, 'is-disabled': disabled, 'is-vertical': vertical }"
+    :class="{ 'has-steps': !!steps, 'is-dragging': activeIndex !== null, 'is-disabled': disabled, 'is-vertical': vertical, 'has-tooltip': !!tooltip }"
     :inert="disabled || undefined"
     @click="onBarClick($event)"
   >

@@ -133,3 +133,39 @@ export function formatKey(key: string, mac = isMacPlatform()): string {
     return MAC_SYMBOLS[lower]
   return key.length === 1 ? key.toUpperCase() : key
 }
+
+/**
+ * Formats a shortcut such as `Ctrl+Shift+K` for display. macOS shows modifier
+ * symbols without separators (`⌃⇧K`), elsewhere keys are joined with ` + `.
+ */
+export function formatShortcut(shortcut: string, mac = isMacPlatform()): string {
+  const parts = shortcut.split('+').map(part => formatKey(part.trim(), mac))
+  return parts.join(mac ? '' : ' + ')
+}
+
+const ARIA_MODIFIERS: Record<string, string> = {
+  ctrl: 'Control',
+  control: 'Control',
+  meta: 'Meta',
+  cmd: 'Meta',
+  command: 'Meta',
+  super: 'Meta',
+  win: 'Meta',
+  alt: 'Alt',
+  option: 'Alt',
+  opt: 'Alt',
+  shift: 'Shift',
+}
+
+/**
+ * Converts a shortcut such as `Ctrl+K` to the `aria-keyshortcuts` format
+ * (`Control+K`)
+ */
+export function toAriaKeyshortcuts(shortcut: string): string {
+  return shortcut
+    .split('+')
+    .map(part => part.trim())
+    .filter(Boolean)
+    .map(part => ARIA_MODIFIERS[part.toLowerCase()] ?? (part.length === 1 ? part.toUpperCase() : part))
+    .join('+')
+}

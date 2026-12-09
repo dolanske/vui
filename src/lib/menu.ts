@@ -18,12 +18,6 @@ export interface MenuContext {
 export const MENU_KEY = Symbol('vui-menu') as InjectionKey<MenuContext>
 
 /**
- * Shared between every ContextMenu instance. The innermost menu claims a
- * contextmenu event, outer menus see the claim and stay closed.
- */
-export const claimedContextMenuEvents = new WeakMap<Event, string>()
-
-/**
  * Returns the enabled menu items of a container, in DOM order. Items inside
  * nested menus (e.g. a submenu rendered inline) are excluded.
  */
@@ -46,8 +40,10 @@ function isEditable(el: EventTarget | null): boolean {
 /**
  * Focuses the most suitable element when a menu opens: an element with
  * `autofocus`, a search input, the selected option or the first item.
+ * Set `preferSelected` to false to skip the selected (or checked) item, e.g.
+ * in menus where checkboxes are actions rather than a selection.
  */
-export function focusInitialItem(container: HTMLElement, position: 'first' | 'last' = 'first'): void {
+export function focusInitialItem(container: HTMLElement, position: 'first' | 'last' = 'first', preferSelected = true): void {
   const preferred = container.querySelector<HTMLElement>('[autofocus]')
     ?? container.querySelector<HTMLElement>('input:not([type="hidden"]):not([disabled])')
 
@@ -57,7 +53,9 @@ export function focusInitialItem(container: HTMLElement, position: 'first' | 'la
   }
 
   const items = getMenuItems(container)
-  const selected = items.find(el => el.getAttribute('aria-selected') === 'true' || el.getAttribute('aria-checked') === 'true')
+  const selected = preferSelected
+    ? items.find(el => el.getAttribute('aria-selected') === 'true' || el.getAttribute('aria-checked') === 'true')
+    : undefined
   const target = position === 'last'
     ? items.at(-1)
     : (selected ?? items[0])
@@ -66,15 +64,33 @@ export function focusInitialItem(container: HTMLElement, position: 'first' | 'la
 }
 
 /**
+ * Opens the submenu (PopoutHover) of the focused item on ArrowRight. Returns
+ * whether a submenu was opened.
+ */
+export function openSubmenuFromKeyboard(event: KeyboardEvent, container: HTMLElement | null | undefined): boolean {
+  if (event.key !== 'ArrowRight' || !container)
+    return false
+
+  const item = document.activeElement as HTMLElement | null
+  const submenuAnchor = item?.closest('.popout-hover-anchor')
+  if (!submenuAnchor || !container.contains(submenuAnchor))
+    return false
+
+  event.preventDefault()
+  submenuAnchor.dispatchEvent(new CustomEvent('vui-submenu-open'))
+  return true
+}
+
+/**
  * Creates a keydown handler implementing the WAI-ARIA menu / listbox keyboard
  * model: Arrow keys, Home, End and typeahead.
  */
-export function createMenuKeydownHandler(getContainer: () => HTMLElement | null | undefined): (_event: KeyboardEvent) => void {
+export function createMenuKeydownHandler(getContainer: (_event: KeyboardEvent) => HTMLElement | null | undefined): (_event: KeyboardEvent) => void {
   let typeahead = ''
   let typeaheadTimer: ReturnType<typeof setTimeout> | undefined
 
   return (event: KeyboardEvent) => {
-    const container = getContainer()
+    const container = getContainer(event)
     if (!container || event.defaultPrevented || event.isComposing)
       return
 

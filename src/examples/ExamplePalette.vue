@@ -55,18 +55,22 @@ import ExampleColor from './shared/ExampleColor.vue'
         <ExampleColor name="Text Red" color="--light-color-text-red" />
         <ExampleColor name="Bg Red Lowered" color="--light-color-bg-red-lowered" />
         <ExampleColor name="Bg Red Raised" color="--light-color-bg-red-raised" />
+        <ExampleColor name="Border Red" color="--light-color-border-red" />
         <div class="padder" />
         <ExampleColor name="Text Green" color="--light-color-text-green" />
         <ExampleColor name="Bg Green Lowered" color="--light-color-bg-green-lowered" />
         <ExampleColor name="Bg Green Raised" color="--light-color-bg-green-raised" />
+        <ExampleColor name="Border Green" color="--light-color-border-green" />
         <div class="padder" />
         <ExampleColor name="Text Yellow" color="--light-color-text-yellow" />
         <ExampleColor name="Bg Yellow Lowered" color="--light-color-bg-yellow-lowered" />
         <ExampleColor name="Bg Yellow Raised" color="--light-color-bg-yellow-raised" />
+        <ExampleColor name="Border Yellow" color="--light-color-border-yellow" />
         <div class="padder" />
         <ExampleColor name="Text Blue" color="--light-color-text-blue" />
         <ExampleColor name="Bg Blue Lowered" color="--light-color-bg-blue-lowered" />
         <ExampleColor name="Bg Blue Raised" color="--light-color-bg-blue-raised" />
+        <ExampleColor name="Border Blue" color="--light-color-border-blue" />
         <div class="padder" />
         <ExampleColor name="Border" color="--light-color-border" />
         <ExampleColor name="Border Strong" color="--light-color-border-strong" />
@@ -75,6 +79,7 @@ import ExampleColor from './shared/ExampleColor.vue'
         <ExampleColor name="Accent" color="--light-color-accent" />
         <ExampleColor name="Bg Accent Lowered" color="--light-color-bg-accent-lowered" />
         <ExampleColor name="Bg Accent Raised" color="--light-color-bg-accent-raised" />
+        <ExampleColor name="Border Accent" color="--light-color-border-accent" />
         <!-- <div class="padder" />
         <div class="w-50 block my-m mx-auto" style="height:64px;box-shadow:var(--light-box-shadow)" />
         <div class="w-50 block my-m mx-auto" style="height:64px;box-shadow:var(--light-box-shadow-strong)" /> -->
@@ -107,18 +112,22 @@ import ExampleColor from './shared/ExampleColor.vue'
         <ExampleColor name="Text Red" color="--dark-color-text-red" />
         <ExampleColor name="Bg Red Lowered" color="--dark-color-bg-red-lowered" />
         <ExampleColor name="Bg Red Raised" color="--dark-color-bg-red-raised" />
+        <ExampleColor name="Border Red" color="--dark-color-border-red" />
         <div class="padder" />
         <ExampleColor name="Text Green" color="--dark-color-text-green" />
         <ExampleColor name="Bg Green Lowered" color="--dark-color-bg-green-lowered" />
         <ExampleColor name="Bg Green Raised" color="--dark-color-bg-green-raised" />
+        <ExampleColor name="Border Green" color="--dark-color-border-green" />
         <div class="padder" />
         <ExampleColor name="Text Yellow" color="--dark-color-text-yellow" />
         <ExampleColor name="Bg Yellow Lowered" color="--dark-color-bg-yellow-lowered" />
         <ExampleColor name="Bg Yellow Raised" color="--dark-color-bg-yellow-raised" />
+        <ExampleColor name="Border Yellow" color="--dark-color-border-yellow" />
         <div class="padder" />
         <ExampleColor name="Text Blue" color="--dark-color-text-blue" />
         <ExampleColor name="Bg Blue Lowered" color="--dark-color-bg-blue-lowered" />
         <ExampleColor name="Bg Blue Raised" color="--dark-color-bg-blue-raised" />
+        <ExampleColor name="Border Blue" color="--dark-color-border-blue" />
         <div class="padder" />
         <ExampleColor name="Border" color="--dark-color-border" />
         <ExampleColor name="Border Strong" color="--dark-color-border-strong" />
@@ -127,6 +136,7 @@ import ExampleColor from './shared/ExampleColor.vue'
         <ExampleColor name="Accent" color="--dark-color-accent" />
         <ExampleColor name="Bg Accent Lowered" color="--dark-color-bg-accent-lowered" />
         <ExampleColor name="Bg Accent Raised" color="--dark-color-bg-accent-raised" />
+        <ExampleColor name="Border Accent" color="--dark-color-border-accent" />
         <!-- <div class="padder" />
         <div class="w-50 block my-m mx-auto" style="height:64px;box-shadow:var(--dark-box-shadow)" />
         <div class="w-50 block my-m mx-auto" style="height:64px;box-shadow:var(--dark-box-shadow-strong)" /> -->

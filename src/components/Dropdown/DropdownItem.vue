@@ -26,6 +26,10 @@ interface Props {
    * Menubar) and to no role elsewhere, e.g. when used for Sidebar navigation.
    */
   role?: 'menuitem' | 'menuitemcheckbox' | 'menuitemradio' | 'option'
+  /**
+   * Highlights a destructive action, e.g. deleting something
+   */
+  danger?: boolean
 }
 
 const props = defineProps<Props>()
@@ -58,7 +62,8 @@ function onClick(event: MouseEvent) {
     :is="tag"
     class="vui-dropdown-item"
     :class="{
-      disabled: props.disabled,
+      'disabled': props.disabled,
+      'vui-dropdown-item-danger': props.danger,
       [`vui-dropdown-item-size-${props.size}`]: props.size,
     }"
     :type="isButton ? 'button' : undefined"

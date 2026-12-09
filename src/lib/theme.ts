@@ -87,8 +87,10 @@ export const isDark: ComputedRef<boolean> = computed(() => resolvedTheme.value =
 export function setColorTheme(newTheme: VuiTheme): void {
   const mode = getColorMode()
 
-  if (newTheme === mode.value)
-    return
+  // console.log(mode.value)
+
+  // if (newTheme === mode.value)
+  //   return
 
   mode.value = newTheme
 }

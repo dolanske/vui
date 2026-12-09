@@ -28,6 +28,23 @@
       margin-bottom: 8px;
     }
 
+    &.has-tooltip .vui-slider-handle {
+      &:after {
+        display: block;
+      }
+
+      &:active,
+      &:focus-visible {
+        &:after {
+          opacity: 1;
+          visibility: visible;
+          transform: translateY(0) translateX(-50%);
+
+          z-index: 2;
+        }
+      }
+    }
+
     .vui-slider-indicator {
       position: absolute;
       inset: 0;
@@ -52,9 +69,36 @@
       cursor: grab;
       touch-action: none;
 
+      &:after {
+        display: none;
+        content: attr(aria-valuenow);
+        position: absolute;
+        bottom: calc(100% + var(--space-s));
+        background-color: var(--color-bg-raised);
+        color: var(--color-text);
+        left: 50%;
+        padding-inline: var(--space-xs);
+        padding-block: var(--space-xxxs);
+        border-radius: var(--border-radius-m);
+        font-variant-numeric: tabular-nums;
+        border: 1px solid var(--color-border);
+        box-shadow: var(--box-shadow);
+        pointer-events: none;
+        transform: translateY(8px) translateX(-50%);
+        transition: all var(--transition);
+        opacity: 0;
+        z-index: -1;
+        visibility: hidden;
+      }
+
+      &[aria-valuetext]:not([aria-valuetext='']):after {
+        content: attr(aria-valuetext);
+      }
+
       &:active,
       &:focus-visible {
         outline: var(--outline);
+        outline-offset: 0;
         z-index: 4;
       }
     }

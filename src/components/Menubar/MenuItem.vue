@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, inject, nextTick, onUnmounted, provide, useId, useTemplateRef, watch, watchEffect } from 'vue'
 import { getFocusableElements } from '../../lib/focus'
-import { createMenuKeydownHandler, focusInitialItem, MENU_KEY } from '../../lib/menu'
+import { createMenuKeydownHandler, focusInitialItem, MENU_KEY, openSubmenuFromKeyboard } from '../../lib/menu'
 import Popout from '../Popout/Popout.vue'
 import { MENUBAR_KEY, MENUBAR_TRIGGER_ATTR } from './menubar'
 import '../Dropdown/dropdown.scss'
@@ -102,13 +102,8 @@ function onMenuKeydown(event: KeyboardEvent) {
   // ArrowLeft / ArrowRight switch to the neighbouring menubar menu, unless the
   // focused item opens a submenu
   if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
-    const item = document.activeElement as HTMLElement | null
-    const submenuAnchor = item?.closest('.popout-hover-anchor')
-    if (event.key === 'ArrowRight' && submenuAnchor) {
-      event.preventDefault()
-      submenuAnchor.dispatchEvent(new CustomEvent('vui-submenu-open'))
+    if (openSubmenuFromKeyboard(event, popout.value?.el()))
       return
-    }
 
     event.preventDefault()
     const triggers = Array.from(document.querySelectorAll<HTMLElement>(`[${MENUBAR_TRIGGER_ATTR}]`))

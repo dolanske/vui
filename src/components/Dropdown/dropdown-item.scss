@@ -16,6 +16,8 @@
     padding-inline: var(--space-s);
     white-space: nowrap;
     position: relative;
+    // Items rendered as links
+    text-decoration: none;
 
     &:last-child {
       margin-bottom: 0;
@@ -98,6 +100,20 @@
 
     &.selected {
       background-color: var(--color-button-gray-hover);
+    }
+
+    &.vui-dropdown-item-danger:not(.disabled) {
+      .vui-dropdown-item-slot,
+      .vui-dropdown-item-icon,
+      .vui-dropdown-item-icon-end {
+        color: var(--color-text-red);
+
+        svg,
+        svg path,
+        .iconify {
+          color: var(--color-text-red);
+        }
+      }
     }
 
     &.vui-dropdown-item-size-s {

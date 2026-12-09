@@ -156,7 +156,6 @@ const onMouseMove = useThrottleFn((event: MouseEvent) => {
 
 useEventListener(() => props.appear ? document : null, 'mousemove', onMouseMove, { passive: true })
 
-// Touch devices never hover, touching the edge opens the sidebar instead
 useEventListener(() => props.appear ? document : null, 'pointerdown', (event: PointerEvent) => {
   if (event.pointerType === 'mouse' || open.value)
     return

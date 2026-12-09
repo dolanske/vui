@@ -219,6 +219,7 @@ import { IconCommand, IconPlus, IconTrash, IconUser } from '@iconify-prerendered
 | `href`     | —          | `string` <br> Renders the item as a link                                                                                   |
 | `as`       | —          | `string` `Component` <br> Element or component to render, e.g. `RouterLink` with a `to` attribute                          |
 | `role`     | `menuitem` | `menuitem` `menuitemcheckbox` `menuitemradio` `option` <br> ARIA role. Outside of menus (e.g. in a Sidebar) no role is set |
+| `danger`   | `false`    | `boolean` <br> Highlights a destructive action, e.g. deleting something                                                    |
 
 ##### Events
 

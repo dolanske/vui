@@ -1,14 +1,13 @@
 @layer vui.reset, vui.base, vui.components, vui.modifiers, vui.utilities;
 
 @layer vui.components {
-  .vui-context-menu {
-    position: relative;
-    // Prevents the iOS long-press callout, the long-press opens the menu instead
+  // Every element with context menu items, including `useContextMenu` targets.
+  // Prevents the iOS long-press callout, the long-press opens the menu instead.
+  [data-vui-context-menu] {
     -webkit-touch-callout: none;
+  }
 
-    .vui-context-menu-anchor {
-      position: absolute;
-      pointer-events: none;
-    }
+  .vui-context-menu-drawer {
+    padding-bottom: var(--space-s);
   }
 }

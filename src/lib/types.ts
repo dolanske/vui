@@ -16,6 +16,16 @@ export type VueClass = string | Record<string, | boolean> | Array<string | Recor
 // Floating UI imported types were ruining the build so here we go
 export type PopoutMaybeElement<T> = T | ComponentPublicInstance | null | undefined
 
+/**
+ * A position on the page which is not an element, e.g. the cursor position a
+ * context menu opens at. `contextElement` is the element whose scrolling and
+ * resizing moves the position.
+ */
+export interface PopoutVirtualElement {
+  getBoundingClientRect: () => DOMRect
+  contextElement?: Element
+}
+
 export type Placement = 'top' | 'right' | 'bottom' | 'left' | 'top-start' | 'top-end' | 'right-start' | 'right-end' | 'bottom-start' | 'bottom-end' | 'left-start' | 'left-end'
 
 export type Spaces = 'xxxs' | 'xxs' | 'xs' | 's' | 'm' | 'l' | 'xl' | 'xxl' | 'xxxl'

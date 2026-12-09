@@ -1,4 +1,5 @@
 import type { Command } from './components/Commands/Commands.vue'
+import type { ContextMenuAction, ContextMenuCheckbox, ContextMenuContext, ContextMenuCustom, ContextMenuItem, ContextMenuItems, ContextMenuLabel, ContextMenuLink, ContextMenuRadio, ContextMenuSeparator, ContextMenuSubmenu, UseContextMenuOptions, UseContextMenuReturn } from './components/ContextMenu/contextMenu'
 import type { Panel, ViewNode, ViewTab } from './components/ResizableView/resizableView'
 import type { SelectOption } from './components/Select/Select.vue'
 import type { Toast, ToastOptions, ToastVariant } from './components/Toast/toast'
@@ -23,6 +24,7 @@ import Carousel from './components/Carousel/Carousel.vue'
 import Histogram from './components/Charts/Histogram.vue'
 import Checkbox from './components/Checkbox/Checkbox.vue'
 import Commands from './components/Commands/Commands.vue'
+import { useContextMenu } from './components/ContextMenu/contextMenu'
 import ContextMenu from './components/ContextMenu/ContextMenu.vue'
 import CopyClipboard from './components/CopyClipboard/CopyClipboard.vue'
 import Divider from './components/Divider/Divider.vue'
@@ -109,6 +111,17 @@ export {
   Commands,
   Confirm,
   ContextMenu,
+  type ContextMenuAction,
+  type ContextMenuCheckbox,
+  type ContextMenuContext,
+  type ContextMenuCustom,
+  type ContextMenuItem,
+  type ContextMenuItems,
+  type ContextMenuLabel,
+  type ContextMenuLink,
+  type ContextMenuRadio,
+  type ContextMenuSeparator,
+  type ContextMenuSubmenu,
   CopyClipboard,
   Counter,
   defineTable,
@@ -176,6 +189,9 @@ export {
   type ToastVariant,
   Tooltip,
   updateToast,
+  useContextMenu,
+  type UseContextMenuOptions,
+  type UseContextMenuReturn,
   useViewTransition,
   type ViewNode,
   viewport,

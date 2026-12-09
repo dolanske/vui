@@ -1,6 +1,6 @@
 <script setup lang='ts'>
 import type { Middleware } from '@floating-ui/vue'
-import type { Placement, PopoutMaybeElement } from '../../lib/types'
+import type { Placement, PopoutMaybeElement, PopoutVirtualElement } from '../../lib/types'
 import { arrow as arrowMiddleware, autoUpdate, flip, offset, shift, size, useFloating } from '@floating-ui/vue'
 import { onClickOutside } from '@vueuse/core'
 import { computed, inject, onUnmounted, provide, ref, toRef, useAttrs, useTemplateRef, watch } from 'vue'
@@ -12,9 +12,10 @@ import './popout.scss'
 
 export interface Props {
   /**
-   * Reference to the HTML element the Popout is anchored to
+   * Reference to the HTML element the Popout is anchored to, or a virtual
+   * element describing a position on the page (e.g. the cursor)
    */
-  anchor: PopoutMaybeElement<HTMLElement>
+  anchor: PopoutMaybeElement<HTMLElement> | PopoutVirtualElement
   /**
    * Override the autoPlacement option
    */
@@ -56,6 +57,11 @@ export interface Props {
    */
   arrow?: boolean
   /**
+   * Keeps the popout inside the viewport on both axes, even when it then
+   * covers its anchor. Used by menus opening at the cursor.
+   */
+  fitViewport?: boolean
+  /**
    * Emits `escape` when Escape is pressed while this is the top-most layer.
    * Popouts without it never react to (or block) Escape.
    */
@@ -82,6 +88,12 @@ const attrs = useAttrs()
 const popoutRef = useTemplateRef('popout')
 const arrowRef = useTemplateRef<HTMLElement>('arrowEl')
 const anchorRef = computed(() => props.anchor)
+// A virtual anchor is not part of the DOM, so it can not be clicked
+const anchorElementRef = computed(() => isVirtualElement(props.anchor) ? null : props.anchor)
+
+function isVirtualElement(anchor: Props['anchor']): anchor is PopoutVirtualElement {
+  return !!anchor && !(anchor instanceof Element) && !('$el' in anchor)
+}
 
 const EDGE_PADDING = 8
 
@@ -102,7 +114,7 @@ const middleware = computed(() => {
     // Popouts keep a small distance to the viewport edges, plus any notch or
     // home indicator area on mobile devices (issue #229)
     flip(() => ({ padding: viewportPadding() })),
-    shift(() => ({ padding: viewportPadding() })),
+    shift(() => ({ padding: viewportPadding(), crossAxis: props.fitViewport })),
   ]
 
   if (props.matchWidth) {
@@ -149,7 +161,7 @@ onClickOutside(popoutRef, (event) => {
     return
   emit('clickOutside', event as PointerEvent)
 }, {
-  ignore: [anchorRef],
+  ignore: [anchorElementRef],
 })
 
 const transition = computed(() => {
@@ -219,6 +231,15 @@ watch(() => props.visible, (isVisible) => {
       if (!props.visible)
         delayedVisible.value = false
     }, props.leaveDelay)
+  }
+})
+
+// The delay dropped while waiting to appear, e.g. a submenu which started
+// opening on focus and is then opened with the keyboard
+watch(() => props.enterDelay, (delay) => {
+  if (props.visible && !delayedVisible.value && (!delay || delay <= 0)) {
+    clearTimeout(enterTimeoutId)
+    delayedVisible.value = true
   }
 })
 

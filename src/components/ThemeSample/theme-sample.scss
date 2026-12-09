@@ -95,10 +95,18 @@
   }
 
   .vui-theme-sample-swatch-color {
-    display: block;
-    height: 22px;
-    border-radius: var(--border-radius-xs);
-    border: 1px solid var(--color-border-weak);
+    --color: inherit font-family: var(--font-mono);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-inline: var(--space-xs);
+    height: 32px;
+    border-radius: var(--border-radius-pill);
+
+    span {
+      color: contrast-color(var(--color));
+      font-size: var(--font-size-xxs);
+    }
   }
 
   .vui-theme-sample-type {
