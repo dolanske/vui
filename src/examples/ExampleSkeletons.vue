@@ -49,8 +49,8 @@ const loading = ref(true)
                 <Avatar v-else :size="48" fallback="JD" />
                 <Flex column gap="xs" expand>
                   <template v-if="loading">
-                    <Skeleton width="60%" :height="14" :radius="4" />
-                    <Skeleton width="40%" :height="12" :radius="4" />
+                    <Skeleton width="60%" :height="21" :radius="4" />
+                    <Skeleton width="40%" :height="21" :radius="4" />
                   </template>
                   <template v-else>
                     <strong>Jane Doe</strong>

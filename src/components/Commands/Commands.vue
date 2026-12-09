@@ -1,19 +1,19 @@
 <script lang="ts" setup>
 import type { VNode } from 'vue'
-import { IconArrowDown, IconArrowUp, IconX } from '@iconify-prerendered/vue-ph'
+import { IconMagnifyingGlass, IconX } from '@iconify-prerendered/vue-ph'
 import { useEventListener } from '@vueuse/core'
 import { computed, nextTick, ref, useId, useTemplateRef, watch } from 'vue'
 import { searchString } from '../../lib/helpers.ts'
 import { hasModifier, isTypingTarget, matchesShortcut, parseShortcut } from '../../lib/keys.ts'
 import { viewport } from '../../lib/viewport.ts'
-import Badge from '../Badge/Badge.vue'
 import Button from '../Button/Button.vue'
 import Carousel from '../Carousel/Carousel.vue'
 import Flex from '../Flex/Flex.vue'
+import Input from '../Input/Input.vue'
+
 import Kbd from '../Kbd/Kbd.vue'
 import Modal from '../Modal/Modal.vue'
 import Overflow from '../Overflow/Overflow.vue'
-
 import Spinner from '../Spinner/Spinner.vue'
 import './commands.scss'
 
@@ -72,10 +72,6 @@ interface Props {
    * async data related to commands is loading.
    */
   loading?: boolean
-  /**
-   * Renders the commands palette in a compact layout
-   */
-  compact?: boolean
   /**
    * Closes the palette after a command is selected
    */
@@ -307,21 +303,21 @@ watch(
 
 <template>
   <Modal
+    centered
     :open="props.open"
     hide-close-button
     :card="{ separators: true, padding: false }"
     class="vui-commands"
-    :class="{ compact: props.compact }"
-    :size="props.compact ? 's' : 'm'"
+    size="s"
     aria-label="Command palette"
     @close="close"
   >
     <template #header>
       <div class="vui-commands-input">
-        <input
+        <Input
           ref="searchRef"
           v-model="searchValue"
-          type="text"
+          expand
           role="combobox"
           aria-autocomplete="list"
           aria-expanded="true"
@@ -330,54 +326,40 @@ watch(
           aria-label="Search commands"
           :placeholder="props.placeholder"
         >
+          <template #start>
+            <IconMagnifyingGlass />
+          </template>
+          <template #end>
+            <Flex :gap="2">
+              <Spinner v-if="loading" size="s" />
 
-        <Flex :gap="2">
-          <Spinner v-if="loading" size="s" />
+              <Button v-else-if="searchValue" size="s" square aria-label="Clear search" @click="resetSearch">
+                <IconX class="text-color-light" />
+              </Button>
 
-          <Button v-else-if="searchValue" size="s" square aria-label="Clear search" @click="resetSearch">
-            <IconX class="text-color-light" />
-          </Button>
-
-          <Button v-if="viewport.s" size="s" @click="close">
-            Close
-          </Button>
-        </Flex>
+              <Button v-if="viewport.s" size="s" @click="close">
+                Close
+              </Button>
+            </Flex>
+          </template>
+        </Input>
       </div>
 
       <div class="vui-commands-group-buttons">
-        <Carousel :gap="props.compact ? 'xxs' : 'xs'" hide-scrollbar hide-shadows>
-          <button
+        <Carousel gap="xxs" hide-scrollbar hide-shadows>
+          <Button
             v-for="group in groupButtons"
             :key="group"
             type="button"
+            size="s"
+            :variant="group === activeGroup ? 'accent' : 'gray'"
             :aria-pressed="group === activeGroup"
             @click="activeGroup = group"
           >
-            <Badge :variant="group === activeGroup ? 'accent' : 'neutral'">
-              {{ groupLabel(group) }}
-            </Badge>
-          </button>
+            {{ groupLabel(group) }}
+          </Button>
         </Carousel>
       </div>
-    </template>
-    <template v-if="!props.compact" #footer>
-      <Flex gap="xxs" y-center aria-hidden="true">
-        <Kbd>
-          <IconArrowUp />
-        </Kbd>
-        <Kbd>
-          <IconArrowDown />
-        </Kbd>
-        <span class="text-color-lighter mr-s">Move</span>
-        <Kbd>
-          Enter
-        </Kbd>
-        <span class="text-color-lighter mr-s">Select</span>
-        <Kbd>
-          Esc
-        </Kbd>
-        <span class="text-color-lighter">Close</span>
-      </Flex>
     </template>
 
     <div v-if="!groupedResults" class="vui-commands-empty" role="status">
@@ -416,7 +398,7 @@ watch(
               >
                 <slot :command="result" :group="groupKey" name="command">
                   <div class="vui-commands-list-item">
-                    <div v-if="result.icon || $slots.icon" class="vui-commands-list-item-icon" aria-hidden="true">
+                    <div class="vui-commands-list-item-icon" aria-hidden="true">
                       <slot :command="result" name="icon">
                         <component :is="result.icon" />
                       </slot>
@@ -425,9 +407,6 @@ watch(
                       <span>
                         {{ result.title }}
                       </span>
-                      <p v-if="result.description && !props.compact" class="text-overflow-1">
-                        {{ result.description }}
-                      </p>
                     </div>
                     <Flex v-if="result.shortcut" gap="xxs" aria-hidden="true">
                       <Kbd v-for="shortcut in result.shortcut.split('+')" :key="shortcut" class="vui-commands-list-item-shortcut" :label="shortcut" />

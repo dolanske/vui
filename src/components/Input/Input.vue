@@ -144,8 +144,8 @@ watchEffect(() => {
 })
 
 defineExpose({
-  focus: () => {
-    inputRef.value?.focus({ preventScroll: true })
+  focus: (options: { preventScroll: boolean } = { preventScroll: true }) => {
+    inputRef.value?.focus(options)
   },
 })
 

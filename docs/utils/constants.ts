@@ -417,7 +417,7 @@ export const paddingClasses = [
 export const tokenPages = [
   { label: 'Getting started', path: '/docs/tokens', keywords: ['install', 'setup', 'variables', 'css'] },
   { label: 'Colors', path: '/docs/tokens/colors', keywords: ['color', 'palette', 'hue', 'accent'] },
-  { label: 'Theming', path: '/docs/tokens/theming', keywords: ['theme', 'dark', 'light', 'mode'] },
+  { label: 'Theming', path: '/docs/tokens/theming', keywords: ['theme', 'dark', 'light', 'mode', 'palette', 'contrast', 'high contrast'] },
   { label: 'Text & Font', path: '/docs/tokens/text', keywords: ['text', 'font', 'weight', 'line', 'height'] },
   { label: 'Spacing', path: '/docs/tokens/spacing', keywords: ['spacing', 'margin', 'padding', 'gap'] },
   { label: 'Layout', path: '/docs/tokens/layout', keywords: ['layout', 'grid', 'flex', 'container', 'height'] },

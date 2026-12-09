@@ -41,7 +41,9 @@ const h = computed(() => formatUnitValue(circle ? circleSize.value : (height ?? 
     :style="{
       borderRadius: bR,
       width: w,
+      minWidth: w,
       height: h,
+      minHeight: h,
     }"
   />
 </template>

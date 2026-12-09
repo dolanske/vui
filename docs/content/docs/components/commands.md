@@ -9,11 +9,10 @@ The search input is a combobox controlling a listbox of commands, so screen read
 ```vue
 <script setup lang="ts">
 import type { Command } from '@dolanske/vui'
-import { Button, Commands, Switch } from '@dolanske/vui'
+import { Button, Commands } from '@dolanske/vui'
 import { ref } from 'vue'
 
 const isOpen = ref(false)
-const isCompact = ref(false)
 
 const commands: Command[] = [
   {
@@ -31,11 +30,9 @@ const commands: Command[] = [
   <Button @click="isOpen = true">
     Open
   </Button>
-  <Switch v-model="isCompact" label="Compact" />
   <Commands
     v-model:open="isOpen"
     :commands="commands"
-    :compact="isCompact"
   />
 </template>
 ```
@@ -48,7 +45,6 @@ const commands: Command[] = [
 | --------------- | -------------------- | -------------------------------------------------------------------------------------- |
 | `open`          | —                    | `boolean` <br> Controls the visibility of the command palette. Supports `v-model:open` |
 | `commands`      | —                    | `Command[]` <br> Array of command objects to display and search                        |
-| `compact`       | `false`              | `boolean` <br> Renders compact command palette                                         |
 | `placeholder`   | `'Type a command..'` | `string` <br> Placeholder text for the search input                                    |
 | `loading`       | `false`              | `boolean` <br> Replaces the clear button with a spinner                                |
 | `closeOnSelect` | `true`               | `boolean` <br> Closes the palette after a command was selected                         |
@@ -125,7 +121,7 @@ Each entry in the `commands` array must conform to this interface:
 | Property      | Type                  | Description                                                                                                                                                    |
 | ------------- | --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `title`       | `string`              | The display name of the command                                                                                                                                |
-| `description` | `string?`             | Optional secondary text shown below the title                                                                                                                  |
+| `description` | `string?`             | Optional secondary text. Not shown in the default layout, but matched by search. Render it with the `command` slot                                             |
 | `keywords`    | `string[]?`           | Optional list of additional keywords. Not shown in the UI, but matched against the search query to improve discoverability                                     |
 | `group`       | `string?`             | Optional group label. Commands without a group are collected under "Other"                                                                                     |
 | `icon`        | `VNode?`              | Optional icon component to show on the left side of the command. The component is rendered as-is without any props                                             |
@@ -151,5 +147,5 @@ CSS variable tokens used for global or per-instance manipulation of certain styl
 
 | Token                       | Default | Description                    |
 | --------------------------- | ------- | ------------------------------ |
-| `--vui-commands-input-size` | `56px`  | Input bar height               |
-| `--vui-commands-max-height` | `612px` | Max height of the results list |
+| `--vui-commands-input-size` | `44px`  | Input bar height               |
+| `--vui-commands-max-height` | `512px` | Max height of the results list |

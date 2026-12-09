@@ -93,11 +93,11 @@
         display: flex;
         border: 1px solid var(--color-border);
         border-radius: var(--border-radius-m);
-        padding: var(--space-m);
+        padding: var(--space-s);
         background-color: var(--color-bg-lowered);
         width: 100%;
         align-items: baseline;
-        gap: var(--space-m);
+        gap: var(--space-s);
         box-shadow: var(--box-shadow);
         position: relative;
 
@@ -110,8 +110,8 @@
 
         .vui-toast-icon {
           flex-shrink: 0;
-          width: 20px;
-          height: 20px;
+          width: 24px;
+          height: 24px;
           align-self: center;
         }
 
@@ -142,7 +142,6 @@
 
           strong {
             color: var(--color-text);
-            margin-bottom: var(--space-xs);
             display: block;
             font-size: var(--font-size-m);
 

@@ -3,7 +3,7 @@ import type { ContextMenuAction, ContextMenuCheckbox, ContextMenuContext, Contex
 import type { Panel, ViewNode, ViewTab } from './components/ResizableView/resizableView'
 import type { SelectOption } from './components/Select/Select.vue'
 import type { Toast, ToastOptions, ToastVariant } from './components/Toast/toast'
-import type { VuiTheme } from './lib/theme.ts'
+import type { VuiContrast, VuiTheme } from './lib/theme.ts'
 import type { Sizes, Spaces } from './lib/types.ts'
 import type { Breakpoints } from './lib/viewport.ts'
 import Accordion from './components/Accordion/Accordion.vue'
@@ -80,7 +80,7 @@ import Toasts from './components/Toast/Toasts.vue'
 import Tooltip from './components/Tooltip/Tooltip.vue'
 import Backdrop from './internal/Backdrop/Backdrop.vue'
 import { searchString } from './lib/helpers.ts'
-import { isDark, resolvedTheme, setColorTheme, theme } from './lib/theme.ts'
+import { contrast, isDark, palette, resolvedContrast, resolvedTheme, setColorTheme, setContrast, setPalette, theme } from './lib/theme.ts'
 import { Size, SpaceSize } from './lib/types.ts'
 import { breakpoints, viewport } from './lib/viewport.ts'
 import { useViewTransition } from './lib/viewTransition.ts'
@@ -122,6 +122,7 @@ export {
   type ContextMenuRadio,
   type ContextMenuSeparator,
   type ContextMenuSubmenu,
+  contrast,
   CopyClipboard,
   Counter,
   defineTable,
@@ -150,6 +151,7 @@ export {
   Overflow,
   paginate,
   Pagination,
+  palette,
   type Panel,
   Password,
   Popout,
@@ -161,11 +163,14 @@ export {
   removeToast,
   Resizable,
   ResizableView,
+  resolvedContrast,
   resolvedTheme,
   searchString,
   Select,
   type SelectOption,
   setColorTheme,
+  setContrast,
+  setPalette,
   Sheet,
   Sidebar,
   Size,
@@ -196,5 +201,6 @@ export {
   type ViewNode,
   viewport,
   type ViewTab,
+  type VuiContrast,
   type VuiTheme,
 }

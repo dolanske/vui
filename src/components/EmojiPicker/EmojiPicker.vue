@@ -18,7 +18,7 @@ import './emoji-picker.scss'
 
 const {
   recent = [],
-  recentLabel = 'Frequently Used',
+  recentLabel = 'Recent',
   autofocus = false,
   cdnUrl,
 } = defineProps<{
@@ -33,7 +33,7 @@ const {
   /**
    * Title for the recently used section.
    *
-   * Defaults to "Frequently Used"
+   * Defaults to "Recent"
    */
   recentLabel?: string
   /**
@@ -422,7 +422,7 @@ const [DefineEmojiList, EmojiList] = createReusableTemplate<{ emojis: Emoji[], l
           </p>
 
           <div v-if="recentEmojis.length > 0" v-show="!search" class="vui-emoji-picker-group">
-            <span class="vui-emoji-group-title">{{ recentLabel }}</span>
+            <span v-show="!!recentLabel" class="vui-emoji-group-title">{{ recentLabel }}</span>
             <EmojiList :emojis="recentEmojis" list-key="recent" />
           </div>
 

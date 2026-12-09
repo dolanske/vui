@@ -281,8 +281,6 @@
         padding: var(--vui-textarea-padding);
         transition: none;
 
-        // Only grow with content when explicitly requested. `rows` is kept as
-        // the minimum height, since `field-sizing` would otherwise ignore it.
         &.auto-resize {
           field-sizing: content;
           overflow: hidden;

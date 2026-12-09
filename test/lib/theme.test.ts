@@ -27,4 +27,34 @@ describe('theme', () => {
     expect(Size.s).toBe('s')
     expect(SpaceSize.xxxs).toBe('xxxs')
   })
+
+  it('manages contrast and palette attributes', async () => {
+    const { contrast, palette, resolvedContrast, setColorTheme, setContrast, setPalette, theme } = await import('../../src/index')
+    const root = document.documentElement
+
+    setColorTheme('auto')
+    await nextTick()
+    expect(theme.value).toBe('auto')
+
+    setContrast('more')
+    setPalette('ocean')
+    await nextTick()
+    expect(root.getAttribute('data-contrast')).toBe('more')
+    expect(root.getAttribute('data-palette')).toBe('ocean')
+    expect(contrast.value).toBe('more')
+    expect(palette.value).toBe('ocean')
+    await new Promise(resolve => setTimeout(resolve))
+    expect(resolvedContrast.value).toBe('more')
+
+    // `normal` stays on the element so the system preference is ignored
+    setContrast('normal')
+    await nextTick()
+    expect(root.getAttribute('data-contrast')).toBe('normal')
+
+    setContrast('auto')
+    setPalette('default')
+    await nextTick()
+    expect(root.hasAttribute('data-contrast')).toBe(false)
+    expect(root.hasAttribute('data-palette')).toBe(false)
+  })
 })

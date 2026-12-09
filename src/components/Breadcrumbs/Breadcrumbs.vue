@@ -1,5 +1,4 @@
 <script setup lang='ts'>
-import { IconCaretRight } from '@iconify-prerendered/vue-ph'
 import { useMutationObserver } from '@vueuse/core'
 import { h, onMounted, provide, ref, useTemplateRef } from 'vue'
 import { BREADCRUMBS_KEY } from './breadcrumbs'
@@ -37,7 +36,7 @@ provide(BREADCRUMBS_KEY, {
       return slots.separator()
     if (separator)
       return separator
-    return h(IconCaretRight, { class: 'vui-breadcrumb-custom-separator' })
+    return h('div', { class: 'vui-breadcrumb-custom-separator' }, '/')
   },
 })
 </script>

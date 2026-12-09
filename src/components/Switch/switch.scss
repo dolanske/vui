@@ -44,6 +44,10 @@
       }
     }
 
+    &:hover .vui-switch-icon {
+      border-color: var(--color-border-strong);
+    }
+
     .vui-hint {
       display: block;
       margin-top: var(--space-xxs);
@@ -57,12 +61,14 @@
       background-color: var(--color-bg-raised);
       position: relative;
       cursor: pointer;
+      border: 1px solid var(--color-border-weak);
 
       .vui-switch-indicator {
         display: block;
         position: absolute;
         left: calc(var(--vui-switch-indicator-offset) / 2);
-        top: calc(var(--vui-switch-indicator-offset) / 2);
+        // -1px to offset border
+        top: calc(calc(var(--vui-switch-indicator-offset) / 2) - 1px);
         width: calc(var(--vui-switch-size) - var(--vui-switch-indicator-offset));
         height: calc(var(--vui-switch-size) - var(--vui-switch-indicator-offset));
         border-radius: var(--border-radius-pill);

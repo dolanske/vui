@@ -273,6 +273,8 @@ const nativeValues = computed(() => (selected.value ?? []).map(option =>
           </Input>
         </DropdownTitle>
 
+        <div class="padder" />
+
         <p v-if="filteredOptions.length === 0" class="vui-select-no-results">
           No results...
         </p>

@@ -92,7 +92,7 @@ function toggleAllFruits() {
               <th>Custom content</th>
               <td>
                 <Checkbox v-model="terms">
-                  I agree to the <a href="#">privacy policy</a>
+                  I agree to the&nbsp;<a href="#"> privacy policy</a>
                 </Checkbox>
               </td>
             </tr>

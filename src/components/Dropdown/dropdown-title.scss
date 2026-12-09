@@ -8,10 +8,10 @@
     display: flex;
     align-items: center;
     justify-content: flex-start;
-    padding-block: var(--space-xs);
+    // padding-top: var(--space-xs);
     padding-inline: 8px;
-    font-size: var(--font-size-xxs);
-    text-transform: uppercase;
+    font-size: var(--font-size-xs);
+    // text-transform: uppercase;
     font-weight: var(--font-weight-medium);
     gap: var(--space-m);
     justify-content: space-between;
@@ -26,9 +26,9 @@
       top: -4px;
     }
 
-    &:not(:first-child) {
-      margin-top: 4px;
-    }
+    // &:not(:first-child) {
+    margin-top: var(--space-xs);
+    // }
 
     .vui-dropdown-title-end {
       font-size: var(--font-size-s);

@@ -1,10 +1,15 @@
 <script setup lang='ts'>
 import { IconMoon, IconSun } from '@iconify-prerendered/vue-ph'
 import Button from '../components/Button/Button.vue'
+import ButtonGroup from '../components/Button/ButtonGroup.vue'
 import Flex from '../components/Flex/Flex.vue'
 import Grid from '../components/Grid/Grid.vue'
-import { setColorTheme, theme } from '../lib/theme.ts'
+import { contrast, palette, resolvedContrast, setColorTheme, setContrast, setPalette, theme } from '../lib/theme.ts'
 import ExampleColor from './shared/ExampleColor.vue'
+
+// Demo palettes, defined in the <style> block below
+const palettes = ['default', 'ocean', 'black']
+const contrasts = ['auto', 'normal', 'more'] as const
 
 // function getPalette(type: 'light' | 'dark') {
 //   return Array.from(document.styleSheets)
@@ -26,6 +31,38 @@ import ExampleColor from './shared/ExampleColor.vue'
     <h3 class="mb-l">
       Themes
     </h3>
+
+    <Flex gap="xl" class="mb-l" wrap>
+      <Flex column gap="xs">
+        <h5>Palette</h5>
+        <ButtonGroup>
+          <Button
+            v-for="name in palettes"
+            :key="name"
+            size="s"
+            :variant="palette === name ? 'accent' : 'gray'"
+            @click="setPalette(name)"
+          >
+            {{ name }}
+          </Button>
+        </ButtonGroup>
+      </Flex>
+
+      <Flex column gap="xs">
+        <h5>Contrast <span class="text-color-lighter">(displayed: {{ resolvedContrast }})</span></h5>
+        <ButtonGroup>
+          <Button
+            v-for="name in contrasts"
+            :key="name"
+            size="s"
+            :variant="contrast === name ? 'fill' : 'gray'"
+            @click="setContrast(name)"
+          >
+            {{ name }}
+          </Button>
+        </ButtonGroup>
+      </Flex>
+    </Flex>
 
     <Grid :columns="2">
       <Flex class="theme-wrap light" column gap="xxs">
@@ -146,6 +183,39 @@ import ExampleColor from './shared/ExampleColor.vue'
 </template>
 
 <style>
+/* Demo palettes and high contrast, see docs/content/docs/tokens/theming.md */
+:root[data-palette='ocean'] {
+  --light-color-accent: rgb(14, 116, 144);
+  --dark-color-accent: rgb(56, 189, 248);
+  --light-color-bg: rgb(240, 247, 250);
+  --dark-color-bg: rgb(8, 20, 28);
+  --dark-color-bg-medium: rgb(12, 28, 38);
+  --dark-color-bg-raised: rgb(20, 40, 54);
+}
+
+:root[data-palette='black'] {
+  --dark-color-bg: rgb(0, 0, 0);
+  --dark-color-bg-medium: rgb(8, 8, 8);
+  --dark-color-bg-raised: rgb(18, 18, 18);
+  --dark-color-bg-lowered: rgb(0, 0, 0);
+}
+
+:root[data-contrast='more'] {
+  --light-color-border: rgb(80, 80, 80);
+  --dark-color-border: rgb(200, 200, 200);
+  --light-color-text-lighter: var(--light-color-text);
+  --dark-color-text-lighter: var(--dark-color-text);
+}
+
+@media (prefers-contrast: more) {
+  :root:not([data-contrast]) {
+    --light-color-border: rgb(80, 80, 80);
+    --dark-color-border: rgb(200, 200, 200);
+    --light-color-text-lighter: var(--light-color-text);
+    --dark-color-text-lighter: var(--dark-color-text);
+  }
+}
+
 .padder {
   height: 16px;
 }
