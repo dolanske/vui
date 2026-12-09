@@ -1,7 +1,7 @@
 <!-- eslint-disable no-console -->
 <script lang="ts" setup>
 import type { Command } from '../components/Commands/Commands.vue'
-import { IconCommand, IconFile, IconFolder, IconGear, IconLinkBold, IconPlus, IconSun } from '@iconify-prerendered/vue-ph'
+import { IconCommand, IconFile, IconGear, IconPlus, IconSun } from '@iconify-prerendered/vue-ph'
 import { ref } from 'vue'
 import Button from '../components/Button/Button.vue'
 import Commands from '../components/Commands/Commands.vue'
@@ -68,14 +68,14 @@ const commands: Command[] = [
     handler: () => {
       console.log('Exporting data...')
     },
-    icon: IconFile(),
+    // icon: IconFile(),
   },
   {
     title: 'View Documentation',
     description: 'Browse the complete documentation',
     group: 'File Operations',
     href: '/docs',
-    icon: IconFile(),
+    // icon: IconFile(),
   },
   {
     title: 'Run Tests',
@@ -112,7 +112,7 @@ const commands: Command[] = [
     handler: () => {
       console.log('Duplicating file...')
     },
-    icon: IconFile(),
+    // icon: IconFile(),
   },
   {
     title: 'Check for Updates',
@@ -131,9 +131,9 @@ const commands: Command[] = [
     Toggle
   </Button>
   <Commands :open :commands @close="open = false">
-    <template #icon="{ command }">
+    <!-- <template #icon="{ command }">
       <IconLinkBold v-if="command.group === 'Navigation'" />
       <IconFolder v-else />
-    </template>
+    </template> -->
   </Commands>
 </template>

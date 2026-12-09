@@ -34,15 +34,15 @@ export const interactiveElementHeightTokens = [
 ]
 
 export const fontSizeTokens = [
-  { name: 'XXS size', token: '--font-size-xxs', size: '1.1rem' },
-  { name: 'XS size', token: '--font-size-xs', size: '1.175rem' },
-  { name: 'S size', token: '--font-size-s', size: '1.3rem' },
-  { name: 'M size', token: '--font-size-m', size: '1.5rem' },
-  { name: 'L size', token: '--font-size-l', size: '1.8rem' },
-  { name: 'XL size', token: '--font-size-xl', size: '2rem' },
-  { name: 'XXL size', token: '--font-size-xxl', size: '2.6rem' },
-  { name: 'XXXL size', token: '--font-size-xxxl', size: '3.4rem' },
-  { name: 'XXXXL size', token: '--font-size-xxxxl', size: '4.8rem' },
+  { name: 'XXS size', token: '--font-size-xxs', size: '1.1 × --vui-font-unit' },
+  { name: 'XS size', token: '--font-size-xs', size: '1.175 × --vui-font-unit' },
+  { name: 'S size', token: '--font-size-s', size: '1.3 × --vui-font-unit' },
+  { name: 'M size', token: '--font-size-m', size: '1.5 × --vui-font-unit' },
+  { name: 'L size', token: '--font-size-l', size: '1.8 × --vui-font-unit' },
+  { name: 'XL size', token: '--font-size-xl', size: '2 × --vui-font-unit' },
+  { name: 'XXL size', token: '--font-size-xxl', size: '2.6 × --vui-font-unit' },
+  { name: 'XXXL size', token: '--font-size-xxxl', size: '3.4 × --vui-font-unit' },
+  { name: 'XXXXL size', token: '--font-size-xxxxl', size: '4.8 × --vui-font-unit' },
 ]
 
 export const darkThemeTokens = [
@@ -62,24 +62,30 @@ export const darkThemeTokens = [
   { name: 'Text Red', token: '--dark-color-text-red', rgb: 'rgb(243, 78, 70)', hex: '#F34E46' },
   { name: 'Background Red Lowered', token: '--dark-color-bg-red-lowered', rgb: 'rgb(104, 24, 24)', hex: '#681818' },
   { name: 'Background Red Raised', token: '--dark-color-bg-red-raised', rgb: 'rgb(127, 29, 29)', hex: '#7F1D1D' },
+  { name: 'Border Red', token: '--dark-color-border-red', rgb: 'rgb(131, 25, 23)', hex: '#831917' },
   { name: 'Text Green', token: '--dark-color-text-green', rgb: 'rgb(106, 207, 48)', hex: '#6ACF30' },
   { name: 'Background Green Lowered', token: '--dark-color-bg-green-lowered', rgb: 'rgb(40, 95, 8)', hex: '#285F08' },
   { name: 'Background Green Raised', token: '--dark-color-bg-green-raised', rgb: 'rgb(26, 122, 13)', hex: '#1A7A0D' },
+  { name: 'Border Green', token: '--dark-color-border-green', rgb: 'rgb(21, 88, 0)', hex: '#155800' },
   { name: 'Text Yellow', token: '--dark-color-text-yellow', rgb: 'rgb(255, 193, 7)', hex: '#FFC107' },
   { name: 'Background Yellow Lowered', token: '--dark-color-bg-yellow-lowered', rgb: 'rgb(78, 52, 0)', hex: '#4E3400' },
   { name: 'Background Yellow Raised', token: '--dark-color-bg-yellow-raised', rgb: 'rgb(152, 104, 0)', hex: '#986800' },
+  { name: 'Border Yellow', token: '--dark-color-border-yellow', rgb: 'rgb(101, 63, 0)', hex: '#653F00' },
   { name: 'Text Blue', token: '--dark-color-text-blue', rgb: 'rgb(85, 141, 245)', hex: '#558DF5' },
   { name: 'Background Blue Lowered', token: '--dark-color-bg-blue-lowered', rgb: 'rgb(13, 32, 74)', hex: '#0D204A' },
   { name: 'Background Blue Raised', token: '--dark-color-bg-blue-raised', rgb: 'rgb(26, 59, 119)', hex: '#1A3B77' },
+  { name: 'Border Blue', token: '--dark-color-border-blue', rgb: 'rgb(34, 68, 133)', hex: '#224485' },
   { name: 'Border', token: '--dark-color-border', rgb: 'rgb(40, 40, 40)', hex: '#282828' },
   { name: 'Border Strong', token: '--dark-color-border-strong', rgb: 'rgb(54, 54, 54)', hex: '#363636' },
   { name: 'Border Weak', token: '--dark-color-border-weak', rgb: 'rgb(36, 36, 36)', hex: '#242424' },
   { name: 'Accent', token: '--dark-color-accent', rgb: 'rgb(253, 115, 29)', hex: '#FD731D' },
   { name: 'Background Accent Raised', token: '--dark-color-bg-accent-raised', rgb: 'rgb(127, 52, 10)', hex: '#7F340A' },
   { name: 'Background Accent Lowered', token: '--dark-color-bg-accent-lowered', rgb: 'rgb(70, 28, 5)', hex: '#461C05' },
+  { name: 'Border Accent', token: '--dark-color-border-accent', rgb: 'rgb(125, 39, 0)', hex: '#7D2700' },
   { name: 'Purple', token: '--dark-color-text-purple', rgb: 'rgb(193, 118, 255)', hex: '#C176FF' },
   { name: 'Background Purple Raised', token: '--dark-color-bg-purple-raised', rgb: 'rgb(98, 44, 158)', hex: '#622C9E' },
   { name: 'Background Purple Lowered', token: '--dark-color-bg-purple-lowered', rgb: 'rgb(72, 28, 118)', hex: '#481C76' },
+  { name: 'Border Purple', token: '--dark-color-border-purple', rgb: 'rgb(92, 43, 129)', hex: '#5C2B81' },
 ]
 
 export const lightThemeTokens = [
@@ -99,24 +105,30 @@ export const lightThemeTokens = [
   { name: 'Text Red', token: '--light-color-text-red', rgb: 'rgb(215, 18, 5)', hex: '#D71205' },
   { name: 'Background Red Lowered', token: '--light-color-bg-red-lowered', rgb: 'rgb(172, 45, 45)', hex: '#AC2D2D' },
   { name: 'Background Red Raised', token: '--light-color-bg-red-raised', rgb: 'rgb(220, 38, 38)', hex: '#DC2626' },
+  { name: 'Border Red', token: '--light-color-border-red', rgb: 'rgb(255, 123, 104)', hex: '#FF7B68' },
   { name: 'Text Green', token: '--light-color-text-green', rgb: 'rgb(22, 163, 40)', hex: '#16A328' },
   { name: 'Background Green Lowered', token: '--light-color-bg-green-lowered', rgb: 'rgb(42, 114, 19)', hex: '#2A7213' },
   { name: 'Background Green Raised', token: '--light-color-bg-green-raised', rgb: 'rgb(61, 146, 35)', hex: '#3D9223' },
+  { name: 'Border Green', token: '--light-color-border-green', rgb: 'rgb(106, 199, 107)', hex: '#6AC76B' },
   { name: 'Text Yellow', token: '--light-color-text-yellow', rgb: 'rgb(185, 115, 0)', hex: '#B97300' },
   { name: 'Background Yellow Lowered', token: '--light-color-bg-yellow-lowered', rgb: 'rgb(230, 205, 137)', hex: '#E6CD89' },
   { name: 'Background Yellow Raised', token: '--light-color-bg-yellow-raised', rgb: 'rgb(253, 200, 86)', hex: '#FDC856' },
+  { name: 'Border Yellow', token: '--light-color-border-yellow', rgb: 'rgb(219, 161, 95)', hex: '#DBA15F' },
   { name: 'Text Blue', token: '--light-color-text-blue', rgb: 'rgb(59, 130, 246)', hex: '#3B82F6' },
   { name: 'Background Blue Lowered', token: '--light-color-bg-blue-lowered', rgb: 'rgb(196, 214, 255)', hex: '#C4D6FF' },
   { name: 'Background Blue Raised', token: '--light-color-bg-blue-raised', rgb: 'rgb(136, 178, 255)', hex: '#88B2FF' },
+  { name: 'Border Blue', token: '--light-color-border-blue', rgb: 'rgb(115, 173, 255)', hex: '#73ADFF' },
   { name: 'Border', token: '--light-color-border', rgb: 'rgb(200, 200, 200)', hex: '#C8C8C8' },
   { name: 'Border Strong', token: '--light-color-border-strong', rgb: 'rgb(152, 152, 152)', hex: '#989898' },
   { name: 'Border Weak', token: '--light-color-border-weak', rgb: 'rgb(224, 224, 224)', hex: '#E0E0E0' },
   { name: 'Accent', token: '--light-color-accent', rgb: 'rgb(245, 109, 24)', hex: '#F56D18' },
   { name: 'Background Accent Raised', token: '--light-color-bg-accent-raised', rgb: 'rgb(252, 190, 140)', hex: '#FCBE8C' },
   { name: 'Background Accent Lowered', token: '--light-color-bg-accent-lowered', rgb: 'rgb(255, 225, 200)', hex: '#FFE1C8' },
+  { name: 'Border Accent', token: '--light-color-border-accent', rgb: 'rgb(250, 140, 87)', hex: '#FA8C57' },
   { name: 'Purple', token: '--light-color-text-purple', rgb: 'rgb(193, 118, 255)', hex: '#C176FF' },
   { name: 'Background Purple Raised', token: '--light-color-bg-purple-raised', rgb: 'rgb(211, 169, 242)', hex: '#D3A9F2' },
   { name: 'Background Purple Lowered', token: '--light-color-bg-purple-lowered', rgb: 'rgb(243, 228, 255)', hex: '#F3E4FF' },
+  { name: 'Border Purple', token: '--light-color-border-purple', rgb: 'rgb(201, 144, 253)', hex: '#C990FD' },
 ]
 
 export const componentList = [
@@ -137,7 +149,7 @@ export const componentList = [
   { name: 'Charts', path: '/docs/components/charts', keywords: ['histogram', 'bar', 'data', 'visualization'], description: 'Collection of chart components for visualizing data' },
   { name: 'Checkbox', path: '/docs/components/checkbox', keywords: ['check', 'select', 'form', 'boolean'], description: 'Binary input control for selecting multiple options' },
   { name: 'Color', path: '/docs/components/color', keywords: ['picker', 'hex', 'rgb', 'hue'], description: 'Color picker input for selecting colors' },
-  { name: 'Commands', path: '/docs/components/commands', keywords: ['search', 'palette', 'keyboard', 'shortcuts'], description: 'Searchable command palette with keyboard navigation and grouping', status: 'update' },
+  { name: 'Commands', path: '/docs/components/commands', keywords: ['search', 'palette', 'keyboard', 'shortcuts'], description: 'Searchable command palette with keyboard navigation and grouping' },
   { name: 'Context Menu', path: '/docs/components/context-menu', keywords: ['right-click', 'menu', 'context', 'popup'], description: 'Floating menu that appears on right-click at the cursor position' },
   { name: 'Copy Clipboard', path: '/docs/components/copy-clipboard', keywords: ['copy', 'paste', 'clipboard', 'text'], description: 'Button that copies text to clipboard with feedback' },
   { name: 'Counter', path: '/docs/components/counter', keywords: ['character', 'limit', 'count', 'input'], description: 'Input field with character count and limit functionality' },
@@ -145,7 +157,7 @@ export const componentList = [
   { name: 'Drawer', path: '/docs/components/drawer', keywords: ['panel', 'sidebar', 'overlay', 'slide'], description: 'Sliding panel that appears from screen edges' },
   { name: 'Dropdown', path: '/docs/components/dropdown', tags: ['item', 'title'], keywords: ['menu', 'options', 'list', 'popup'], description: 'Menu that appears when clicking a trigger element' },
   { name: 'Dropzone', path: '/docs/components/dropzone', keywords: ['upload', 'drag', 'drop', 'file'], description: 'Drag and drop area for file uploads' },
-  { name: 'Emoji Picker', path: '/docs/components/emoji-picker', keywords: ['emoji', 'picker', 'search', 'reaction', 'unicode'], description: 'Searchable emoji picker with grouped tabs and hover previews', status: 'new' },
+  { name: 'Emoji Picker', path: '/docs/components/emoji-picker', keywords: ['emoji', 'picker', 'search', 'reaction', 'unicode'], description: 'Searchable emoji picker with grouped tabs and hover previews' },
   { name: 'File', path: '/docs/components/file', keywords: ['upload', 'attachment', 'document', 'input'], description: 'File upload input with preview and management' },
   { name: 'Flex', path: '/docs/components/flex', keywords: ['flexbox', 'layout', 'row', 'column'], description: 'Flexbox-based layout component for one-dimensional layouts' },
   { name: 'Grid', path: '/docs/components/grid', keywords: ['columns', 'layout', 'rows', 'responsive'], description: 'Grid-based layout component for two-dimensional layouts' },
@@ -163,7 +175,8 @@ export const componentList = [
   { name: 'Popout Hover', path: '/docs/components/popout-hover', keywords: ['popup', 'hover', 'floating', 'interactive', 'tooltip'], description: 'Floating interactive popout triggered by hover or focus events' },
   { name: 'Progress', path: '/docs/components/progress', keywords: ['loading', 'bar', 'percentage', 'status'], description: 'Visual indicator for task completion or loading state' },
   { name: 'Radio', path: '/docs/components/radio', tags: ['group'], keywords: ['option', 'single', 'select', 'form'], description: 'Input control for selecting a single option' },
-  { name: 'Resizable', path: '/docs/components/resizable', keywords: ['split', 'panel', 'drag', 'layout'], description: 'Layout container that splits content into resizable panels', status: 'update' },
+  { name: 'Resizable View', path: '/docs/components/resizable-view', keywords: ['editor', 'panels', 'tabs', 'split', 'layout'], description: 'Editor-like layout of resizable panels with draggable tabs', status: 'wip' },
+  { name: 'Resizable', path: '/docs/components/resizable', keywords: ['split', 'panel', 'drag', 'layout'], description: 'Layout container that splits content into resizable panels' },
   { name: 'Select', path: '/docs/components/select', keywords: ['dropdown', 'options', 'choice', 'form'], description: 'Dropdown for selecting from a list of options' },
   { name: 'Sheet', path: '/docs/components/sheet', keywords: ['bottom', 'panel', 'mobile', 'overlay'], description: 'Bottom sheet that slides up from screen bottom' },
   { name: 'Sidebar', path: '/docs/components/sidebar', keywords: ['navigation', 'panel', 'menu', 'nav'], description: 'Vertical navigation panel typically on screen edges' },
@@ -171,9 +184,10 @@ export const componentList = [
   { name: 'Slider', path: '/docs/components/slider', keywords: ['range', 'input', 'drag', 'value', 'step'], description: 'Draggable input for selecting a numeric value or range' },
   { name: 'Spinner', path: '/docs/components/spinner', keywords: ['loading', 'busy', 'indicator', 'animated'], description: 'Animated loading indicator' },
   { name: 'Switch', path: '/docs/components/switch', keywords: ['toggle', 'on', 'off', 'boolean'], description: 'Toggle switch for binary options' },
-  { name: 'Table', path: '/docs/components/table', tags: ['cell', 'head', 'header', 'row', 'select'], keywords: ['data', 'rows', 'columns', 'grid'], description: 'Data display component with rows and columns', status: 'update' },
+  { name: 'Table', path: '/docs/components/table', tags: ['cell', 'head', 'header', 'row', 'select'], keywords: ['data', 'rows', 'columns', 'grid'], description: 'Data display component with rows and columns' },
   { name: 'Tabs', path: '/docs/components/tabs', tags: ['group'], keywords: ['navigation', 'sections', 'panel', 'tabbed'], description: 'Container for organizing content into tabbed sections' },
   { name: 'Textarea', path: '/docs/components/textarea', keywords: ['multiline', 'text', 'form', 'input'], description: 'Multi-line text input for longer content' },
+  { name: 'Theme Sample', path: '/docs/components/theme-sample', keywords: ['theme', 'tokens', 'colors', 'preview', 'palette'], description: 'Overview of every theme token and common components for theming', status: 'new' },
   { name: 'Toast', path: '/docs/components/toast', keywords: ['notification', 'message', 'alert', 'snackbar'], description: 'Temporary notification message that appears and disappears' },
   { name: 'Tooltip', path: '/docs/components/tooltip', keywords: ['hint', 'hover', 'info', 'popup'], description: 'Small popup that appears when hovering over an element' },
 ] as const
@@ -248,15 +262,15 @@ export const darkTextClasses = darkThemeTokens
   }))
 
 export const fontSizeClasses = [
-  { name: 'XXS size', className: 'text-xxs', token: '--font-size-xxs', size: '1.1rem' },
-  { name: 'XS size', className: 'text-xs', token: '--font-size-xs', size: '1.175rem' },
-  { name: 'S size', className: 'text-s', token: '--font-size-s', size: '1.3rem' },
-  { name: 'M size', className: 'text-m', token: '--font-size-m', size: '1.5rem' },
-  { name: 'L size', className: 'text-l', token: '--font-size-l', size: '1.8rem' },
-  { name: 'XL size', className: 'text-xl', token: '--font-size-xl', size: '2rem' },
-  { name: 'XXL size', className: 'text-xxl', token: '--font-size-xxl', size: '2.6rem' },
-  { name: 'XXXL size', className: 'text-xxxl', token: '--font-size-xxxl', size: '3.4rem' },
-  { name: 'XXXXL size', className: 'text-xxxxl', token: '--font-size-xxxxl', size: '4.8rem' },
+  { name: 'XXS size', className: 'text-xxs', token: '--font-size-xxs', size: '1.1 × --vui-font-unit' },
+  { name: 'XS size', className: 'text-xs', token: '--font-size-xs', size: '1.175 × --vui-font-unit' },
+  { name: 'S size', className: 'text-s', token: '--font-size-s', size: '1.3 × --vui-font-unit' },
+  { name: 'M size', className: 'text-m', token: '--font-size-m', size: '1.5 × --vui-font-unit' },
+  { name: 'L size', className: 'text-l', token: '--font-size-l', size: '1.8 × --vui-font-unit' },
+  { name: 'XL size', className: 'text-xl', token: '--font-size-xl', size: '2 × --vui-font-unit' },
+  { name: 'XXL size', className: 'text-xxl', token: '--font-size-xxl', size: '2.6 × --vui-font-unit' },
+  { name: 'XXXL size', className: 'text-xxxl', token: '--font-size-xxxl', size: '3.4 × --vui-font-unit' },
+  { name: 'XXXXL size', className: 'text-xxxxl', token: '--font-size-xxxxl', size: '4.8 × --vui-font-unit' },
 ]
 
 export const lineHeightClasses = [
@@ -403,7 +417,7 @@ export const paddingClasses = [
 export const tokenPages = [
   { label: 'Getting started', path: '/docs/tokens', keywords: ['install', 'setup', 'variables', 'css'] },
   { label: 'Colors', path: '/docs/tokens/colors', keywords: ['color', 'palette', 'hue', 'accent'] },
-  { label: 'Theming', path: '/docs/tokens/theming', keywords: ['theme', 'dark', 'light', 'mode'] },
+  { label: 'Theming', path: '/docs/tokens/theming', keywords: ['theme', 'dark', 'light', 'mode', 'palette', 'contrast', 'high contrast'] },
   { label: 'Text & Font', path: '/docs/tokens/text', keywords: ['text', 'font', 'weight', 'line', 'height'] },
   { label: 'Spacing', path: '/docs/tokens/spacing', keywords: ['spacing', 'margin', 'padding', 'gap'] },
   { label: 'Layout', path: '/docs/tokens/layout', keywords: ['layout', 'grid', 'flex', 'container', 'height'] },
@@ -430,6 +444,7 @@ export const libraryPages = [
   { label: 'searchString', path: '/docs/library/search-string', keywords: ['text', 'search', 'iteration'] },
   { label: 'viewport', path: '/docs/library/viewport', keywords: ['responsive', 'breakpoints', 'mobile', 'viewport'] },
   { label: 'paginate', path: '/docs/library/paginate', keywords: ['pagination', 'array', 'chunk', 'tables'] },
+  { label: 'theme', path: '/docs/library/theme', keywords: ['theme', 'dark', 'light', 'color mode', 'isDark'] },
 ]
 
 export const componentPages = [

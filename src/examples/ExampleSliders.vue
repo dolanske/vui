@@ -55,12 +55,12 @@ const steppedRangeEnd = ref(100)
         <tr>
           <th>
             <Flex x-between>
-              <span>Range</span>
+              <span>Range + Tooltip</span>
               <span>{{ rangeStart }} - {{ rangeEnd }}</span>
             </Flex>
           </th>
           <td style="vertical-align: middle;">
-            <Slider v-model:start="rangeStart" v-model:end="rangeEnd" range />
+            <Slider v-model:start="rangeStart" v-model:end="rangeEnd" tooltip range />
           </td>
         </tr>
         <tr>

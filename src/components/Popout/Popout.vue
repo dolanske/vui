@@ -1,17 +1,21 @@
 <script setup lang='ts'>
-import type { Placement, PopoutMaybeElement } from '../../lib/types'
-import { autoUpdate, flip, offset, shift, useFloating } from '@floating-ui/vue'
+import type { Middleware } from '@floating-ui/vue'
+import type { Placement, PopoutMaybeElement, PopoutVirtualElement } from '../../lib/types'
+import { arrow as arrowMiddleware, autoUpdate, flip, offset, shift, size, useFloating } from '@floating-ui/vue'
 import { onClickOutside } from '@vueuse/core'
-import { computed, ref, useAttrs, useTemplateRef, watch } from 'vue'
+import { computed, inject, onUnmounted, provide, ref, toRef, useAttrs, useTemplateRef, watch } from 'vue'
 import { getPlacementAnimationName } from '../../lib/helpers'
 import { useLayer } from '../../lib/layerManager'
+import { POPOUT_KEY } from '../../lib/popout'
+import { getSafeAreaInsets } from '../../lib/safeArea'
 import './popout.scss'
 
 export interface Props {
   /**
-   * Reference to the HTML element the Popout is anchored to
+   * Reference to the HTML element the Popout is anchored to, or a virtual
+   * element describing a position on the page (e.g. the cursor)
    */
-  anchor: PopoutMaybeElement<HTMLElement>
+  anchor: PopoutMaybeElement<HTMLElement> | PopoutVirtualElement
   /**
    * Override the autoPlacement option
    */
@@ -44,6 +48,24 @@ export interface Props {
    * Delay in milliseconds before the popout hides after `visible` turns false
    */
   leaveDelay?: number
+  /**
+   * Makes the popout at least as wide as its anchor
+   */
+  matchWidth?: boolean
+  /**
+   * Renders an arrow pointing at the anchor
+   */
+  arrow?: boolean
+  /**
+   * Keeps the popout inside the viewport on both axes, even when it then
+   * covers its anchor. Used by menus opening at the cursor.
+   */
+  fitViewport?: boolean
+  /**
+   * Emits `escape` when Escape is pressed while this is the top-most layer.
+   * Popouts without it never react to (or block) Escape.
+   */
+  closeOnEscape?: boolean
 }
 
 defineOptions({
@@ -57,30 +79,89 @@ const props = withDefaults(defineProps<Props>(), {
 })
 
 const emit = defineEmits<{
-  clickOutside: []
+  clickOutside: [event: PointerEvent]
+  escape: []
 }>()
 
 const attrs = useAttrs()
 
 const popoutRef = useTemplateRef('popout')
+const arrowRef = useTemplateRef<HTMLElement>('arrowEl')
 const anchorRef = computed(() => props.anchor)
+// A virtual anchor is not part of the DOM, so it can not be clicked
+const anchorElementRef = computed(() => isVirtualElement(props.anchor) ? null : props.anchor)
 
-const { floatingStyles, placement: computedPlacement } = useFloating(anchorRef, popoutRef, {
+function isVirtualElement(anchor: Props['anchor']): anchor is PopoutVirtualElement {
+  return !!anchor && !(anchor instanceof Element) && !('$el' in anchor)
+}
+
+const EDGE_PADDING = 8
+
+function viewportPadding() {
+  const insets = getSafeAreaInsets()
+  return {
+    top: EDGE_PADDING + insets.top,
+    right: EDGE_PADDING + insets.right,
+    bottom: EDGE_PADDING + insets.bottom,
+    left: EDGE_PADDING + insets.left,
+  }
+}
+
+// Options are reactive, so changing placement or offset re-positions the popout
+const middleware = computed(() => {
+  const list: Middleware[] = [
+    offset(props.offset),
+    // Popouts keep a small distance to the viewport edges, plus any notch or
+    // home indicator area on mobile devices (issue #229)
+    flip(() => ({ padding: viewportPadding() })),
+    shift(() => ({ padding: viewportPadding(), crossAxis: props.fitViewport })),
+  ]
+
+  if (props.matchWidth) {
+    list.push(size({
+      apply({ rects, elements }) {
+        elements.floating.style.minWidth = `${rects.reference.width}px`
+      },
+    }))
+  }
+
+  if (props.arrow)
+    list.push(arrowMiddleware({ element: arrowRef, padding: 6 }))
+
+  return list
+})
+
+const { floatingStyles, placement: computedPlacement, middlewareData } = useFloating(anchorRef, popoutRef, {
   whileElementsMounted: autoUpdate,
   strategy: 'fixed',
   transform: false,
-  placement: props.placement,
-  middleware: [
-    offset(props.offset),
-    flip(),
-    shift({ padding: 8 }),
-  ],
+  placement: toRef(() => props.placement),
+  middleware,
 })
 
-onClickOutside(popoutRef, () => {
-  emit('clickOutside')
+const { layerIndex, openLayer, closeLayer } = useLayer({
+  onEscape: () => {
+    if (!props.closeOnEscape)
+      return false
+    emit('escape')
+  },
+})
+
+// Clicks inside popouts stacked above this one (submenus, nested dropdowns)
+// are not "outside", even though they are teleported elsewhere in the DOM
+function isInsideHigherLayer(target: EventTarget | null): boolean {
+  if (!(target instanceof Element))
+    return false
+  const layerEl = target.closest<HTMLElement>('[data-vui-layer]')
+  return !!layerEl && Number(layerEl.dataset.vuiLayer) > layerIndex.value
+}
+
+onClickOutside(popoutRef, (event) => {
+  if (isInsideHigherLayer(event.target))
+    return
+  emit('clickOutside', event as PointerEvent)
 }, {
-  ignore: [anchorRef],
+  ignore: [anchorElementRef],
 })
 
 const transition = computed(() => {
@@ -91,22 +172,35 @@ const transition = computed(() => {
   return getPlacementAnimationName(computedPlacement.value)
 })
 
-const { layerIndex, openLayer, closeLayer } = useLayer()
-
 const delayedVisible = ref(props.visible)
-let enterTimeoutId: ReturnType<typeof setTimeout>
-let leaveTimeoutId: ReturnType<typeof setTimeout>
+
+const openChildren = ref(0)
+const parentPopout = inject(POPOUT_KEY, null)
+provide(POPOUT_KEY, { openChildren })
+let countedInParent = false
+
+function setCountedInParent(counted: boolean) {
+  if (!parentPopout || countedInParent === counted)
+    return
+  countedInParent = counted
+  parentPopout.openChildren.value += counted ? 1 : -1
+}
+
+let enterTimeoutId: ReturnType<typeof setTimeout> | undefined
+let leaveTimeoutId: ReturnType<typeof setTimeout> | undefined
 
 watch(delayedVisible, (isVisible) => {
   if (isVisible)
     openLayer()
   else
     closeLayer()
+  setCountedInParent(isVisible)
 }, { immediate: true })
 
 defineExpose({
   el: () => popoutRef.value,
   layerIndex: () => layerIndex.value,
+  hasOpenChildren: () => openChildren.value > 0,
 })
 
 watch(() => props.visible, (isVisible) => {
@@ -139,6 +233,34 @@ watch(() => props.visible, (isVisible) => {
     }, props.leaveDelay)
   }
 })
+
+// The delay dropped while waiting to appear, e.g. a submenu which started
+// opening on focus and is then opened with the keyboard
+watch(() => props.enterDelay, (delay) => {
+  if (props.visible && !delayedVisible.value && (!delay || delay <= 0)) {
+    clearTimeout(enterTimeoutId)
+    delayedVisible.value = true
+  }
+})
+
+onUnmounted(() => {
+  clearTimeout(enterTimeoutId)
+  clearTimeout(leaveTimeoutId)
+  setCountedInParent(false)
+})
+
+// The arrow sits on the side of the popout facing the anchor
+const arrowStyle = computed(() => {
+  const data = middlewareData.value.arrow
+  const side = computedPlacement.value.split('-')[0] as 'top' | 'right' | 'bottom' | 'left'
+  const opposite = { top: 'bottom', right: 'left', bottom: 'top', left: 'right' }[side]
+
+  return {
+    left: data?.x != null ? `${data.x}px` : '',
+    top: data?.y != null ? `${data.y}px` : '',
+    [opposite]: 'calc(var(--vui-popout-arrow-size) / -2)',
+  }
+})
 </script>
 
 <template>
@@ -149,9 +271,12 @@ watch(() => props.visible, (isVisible) => {
         ref="popout"
         :style="[floatingStyles, { zIndex: layerIndex }]"
         class="vui-popout"
+        :data-vui-layer="layerIndex"
+        :data-placement="computedPlacement"
         v-bind="attrs"
       >
         <slot />
+        <div v-if="props.arrow" ref="arrowEl" class="vui-popout-arrow" :style="arrowStyle" aria-hidden="true" />
       </div>
     </Transition>
   </Teleport>

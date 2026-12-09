@@ -1,6 +1,10 @@
 import type { Command } from './components/Commands/Commands.vue'
+import type { ContextMenuAction, ContextMenuCheckbox, ContextMenuContext, ContextMenuCustom, ContextMenuItem, ContextMenuItems, ContextMenuLabel, ContextMenuLink, ContextMenuRadio, ContextMenuSeparator, ContextMenuSubmenu, UseContextMenuOptions, UseContextMenuReturn } from './components/ContextMenu/contextMenu'
+import type { Panel, ViewNode, ViewTab } from './components/ResizableView/resizableView'
 import type { SelectOption } from './components/Select/Select.vue'
-import type { Size, Sizes, Spaces, SpaceSize } from './lib/types.ts'
+import type { Toast, ToastOptions, ToastVariant } from './components/Toast/toast'
+import type { VuiContrast, VuiTheme } from './lib/theme.ts'
+import type { Sizes, Spaces } from './lib/types.ts'
 import type { Breakpoints } from './lib/viewport.ts'
 import Accordion from './components/Accordion/Accordion.vue'
 import AccordionGroup from './components/Accordion/AccordionGroup.vue'
@@ -20,6 +24,7 @@ import Carousel from './components/Carousel/Carousel.vue'
 import Histogram from './components/Charts/Histogram.vue'
 import Checkbox from './components/Checkbox/Checkbox.vue'
 import Commands from './components/Commands/Commands.vue'
+import { useContextMenu } from './components/ContextMenu/contextMenu'
 import ContextMenu from './components/ContextMenu/ContextMenu.vue'
 import CopyClipboard from './components/CopyClipboard/CopyClipboard.vue'
 import Divider from './components/Divider/Divider.vue'
@@ -67,13 +72,16 @@ import Switch from './components/Switch/Switch.vue'
 import * as Table from './components/Table'
 import { defineTable } from './components/Table/table'
 import Tab from './components/Tabs/Tab.vue'
+import TabPanel from './components/Tabs/TabPanel.vue'
 import Tabs from './components/Tabs/Tabs.vue'
-import { pushToast, removeToast } from './components/Toast/toast'
+import ThemeSample from './components/ThemeSample/ThemeSample.vue'
+import { pushToast, removeToast, updateToast } from './components/Toast/toast'
 import Toasts from './components/Toast/Toasts.vue'
 import Tooltip from './components/Tooltip/Tooltip.vue'
 import Backdrop from './internal/Backdrop/Backdrop.vue'
 import { searchString } from './lib/helpers.ts'
-import { setColorTheme, theme } from './lib/theme.ts'
+import { contrast, isDark, palette, resolvedContrast, resolvedTheme, setColorTheme, setContrast, setPalette, theme } from './lib/theme.ts'
+import { Size, SpaceSize } from './lib/types.ts'
 import { breakpoints, viewport } from './lib/viewport.ts'
 import { useViewTransition } from './lib/viewTransition.ts'
 import './style.scss'
@@ -103,6 +111,18 @@ export {
   Commands,
   Confirm,
   ContextMenu,
+  type ContextMenuAction,
+  type ContextMenuCheckbox,
+  type ContextMenuContext,
+  type ContextMenuCustom,
+  type ContextMenuItem,
+  type ContextMenuItems,
+  type ContextMenuLabel,
+  type ContextMenuLink,
+  type ContextMenuRadio,
+  type ContextMenuSeparator,
+  type ContextMenuSubmenu,
+  contrast,
   CopyClipboard,
   Counter,
   defineTable,
@@ -119,6 +139,7 @@ export {
   Histogram,
   Indicator,
   Input,
+  isDark,
   Kbd,
   KbdGroup,
   Marquee,
@@ -130,6 +151,8 @@ export {
   Overflow,
   paginate,
   Pagination,
+  palette,
+  type Panel,
   Password,
   Popout,
   PopoutHover,
@@ -140,27 +163,44 @@ export {
   removeToast,
   Resizable,
   ResizableView,
+  resolvedContrast,
+  resolvedTheme,
   searchString,
   Select,
   type SelectOption,
   setColorTheme,
+  setContrast,
+  setPalette,
   Sheet,
   Sidebar,
-  type Size,
+  Size,
   type Sizes,
   Skeleton,
   Slider,
   type Spaces,
-  type SpaceSize,
+  SpaceSize,
   Spinner,
   Switch,
   Tab,
   Table,
+  TabPanel,
   Tabs,
   Textarea,
   theme,
+  ThemeSample,
+  type Toast,
+  type ToastOptions,
   Toasts,
+  type ToastVariant,
   Tooltip,
+  updateToast,
+  useContextMenu,
+  type UseContextMenuOptions,
+  type UseContextMenuReturn,
   useViewTransition,
+  type ViewNode,
   viewport,
+  type ViewTab,
+  type VuiContrast,
+  type VuiTheme,
 }
